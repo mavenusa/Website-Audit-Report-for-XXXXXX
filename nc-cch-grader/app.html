@@ -17,33 +17,17 @@ header{background:linear-gradient(110deg,var(--vl-blue-dark),var(--vl-blue));col
 header .brandline{font-size:12px;margin-top:5px;opacity:.95}main{max-width:850px;margin:auto;padding:14px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px rgba(31,79,128,.05)}
 button,label.pick{display:block;width:100%;padding:13px;border:0;border-radius:10px;font-size:16px;font-weight:800;text-align:center;cursor:pointer}.primary{background:var(--vl-blue);color:#fff}.primary:hover{background:var(--vl-blue-dark)}.secondary{background:var(--soft-blue);color:var(--vl-blue-dark);margin-top:8px}.accent{background:var(--vl-orange);color:#17202a;margin-top:8px}.danger{background:#fff0f0;color:#9c1d1d;border:1px solid #f1b8b8;margin-top:8px}.pick{border:2px dashed var(--vl-blue);background:#fafdff;color:var(--vl-blue-dark)}button:disabled{opacity:.5;cursor:not-allowed}.small{font-size:12px;line-height:1.5;color:var(--muted)}.notice{padding:10px 12px;border-radius:10px;background:var(--soft-orange);border-left:5px solid var(--vl-orange);margin:10px 0;font-size:13px}.success{background:#edf7ff;border-left-color:var(--vl-blue)}
 .thumbs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.thumb{border:1px solid var(--line);border-radius:10px;overflow:hidden}.thumb img{width:100%;height:130px;object-fit:cover}.thumb p{margin:6px;font-size:12px}.q{border-top:1px solid #e8eef4;padding:10px 0}.q:first-child{border-top:0}.q b{font-size:13px}.q select{width:100%;padding:10px;font-size:16px;margin-top:6px;border:1px solid #bccbda;border-radius:8px;background:#fff}.progress{height:8px;background:#e5edf4;border-radius:8px;overflow:hidden;margin:10px 0}.progress div{height:100%;width:0;background:var(--vl-orange)}.score{font-size:40px;font-weight:900;text-align:center;color:var(--vl-blue)}.bad{border-left:5px solid var(--vl-red);background:#fff5f5}.warn{border-left:5px solid var(--vl-orange);background:#fff8e8}.detail{font-size:12px;line-height:1.5;margin-top:6px}.tag{display:inline-block;padding:4px 7px;border-radius:99px;background:#ffdada;color:#852323;font-size:10px;font-weight:800}.warn .tag{background:#ffe29b;color:#6b4700}a{color:var(--vl-blue-dark);font-weight:700}
-#keySetup{display:none}.key-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}.key-status{font-weight:700;color:var(--vl-blue-dark)}.bottom-tools{border-top:4px solid var(--vl-orange)}
-.modal{position:fixed;inset:0;background:rgba(14,26,38,.72);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}.modal.show{display:flex}.modal-box{width:min(520px,100%);background:#fff;border-radius:16px;padding:20px;box-shadow:0 20px 55px rgba(0,0,0,.28);border-top:7px solid var(--vl-orange)}.modal-box h2{margin-top:0;color:var(--vl-blue-dark)}.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.modal-actions button{margin:0}
-@media(min-width:650px){.thumbs{grid-template-columns:repeat(3,1fr)}.key-actions{grid-template-columns:1fr 1fr}}
+@media(min-width:650px){.thumbs{grid-template-columns:repeat(3,1fr)}}
+#examOutcome{text-align:center;font-size:3rem;font-weight:800;line-height:1.2}
 </style>
 </head>
 <body>
 <header><h2 style="margin:0">NC CCH Exam Grader</h2><div class="brandline">Visual Learn • Multi-page scanner • Instant grading • Legal references</div></header>
 
-<div id="firstUseModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="firstUseTitle">
-  <div class="modal-box">
-    <h2 id="firstUseTitle">Is this your first time using the NC CCH Exam Grader?</h2>
-    <p class="small">Your exam answer key is saved on this device so you only have to enter it once.</p>
-    <div class="modal-actions"><button id="firstYes" class="primary">Yes</button><button id="firstNo" class="accent">No</button></div>
-  </div>
-</div>
-
 <main>
-<section id="keySetup" class="card">
-  <h3 style="margin-top:0">Confirm Answers</h3>
-  <p class="small">Enter the correct answer for all 20 exam questions. Tap <b>Confirm Answers &amp; Save</b> when finished. These answers will be used as the grading key and will not be requested again unless you choose <b>Re-enter Exam Answers</b> at the bottom of this page.</p>
-  <div id="keyMessage" class="notice" style="display:none"></div>
-  <div id="keyQs"></div>
-  <div class="key-actions"><button id="saveKey" class="primary">Confirm Answers &amp; Save</button><button id="cancelKey" class="secondary" style="display:none">Cancel</button></div>
-</section>
-
 <section class="card">
   <h3>1. Add all exam photos</h3>
+  <button type="button" id="newStudent" class="secondary">New Student Exam</button>
   <input id="student" placeholder="Student name (optional)" style="width:100%;padding:11px;font-size:16px;border:1px solid #bccbda;border-radius:8px">
   <p class="small">Add page 1, page 2, page 3, page 4, or as many extra photos as needed. Nothing is graded until you tap Grade Exam.</p>
   <label class="pick" for="photos">📷 Add Another Page / Photo</label>
@@ -56,23 +40,21 @@ button,label.pick{display:block;width:100%;padding:13px;border:0;border-radius:1
 <section class="card">
   <h3>2. Review Student Answers</h3>
   <p class="small">OCR may miss circles, checks, or faint handwriting. Review all 20 detected student answers before grading. <b>The app will not grade the exam until every question has an answer.</b></p>
-  <div id="gradingKeyStatus" class="notice success"></div>
-  <div id="qs"></div><button id="grade" class="primary">Grade Exam</button><button id="clearAnswers" class="secondary">Clear Student Answers</button>
+  <p id="reviewStatus" class="small" role="status"></p><fieldset id="qs" aria-label="Student answers" style="border:0;padding:0;margin:0;min-width:0"></fieldset><button id="grade" class="primary">Grade Exam</button><button id="clearAnswers" class="secondary">Clear Student Answers</button>
 </section>
 
-<section id="report" class="card" style="display:none"><h3>3. Results</h3><div id="who" class="small" style="text-align:center"></div><div id="score" class="score"></div><div id="summary" class="small" style="text-align:center"></div><div id="results"></div></section>
+<section id="report" class="card" style="display:none"><h3>3. Results</h3><div id="who" class="small" style="text-align:center"></div><div id="examOutcome" role="status"></div><div id="score" class="score"></div><div id="summary" class="small" style="text-align:center"></div><div id="results"></div></section>
 
-<section class="card bottom-tools">
-  <h3 style="margin-top:0">Exam Answer Key</h3>
-  <p id="savedKeyText" class="small">No exam answer key is saved on this device yet.</p>
-  <button id="reenterKey" class="accent">Re-enter Exam Answers</button>
-</section>
 </main>
 
 <script>
-const STORAGE_KEY='ncCchExamAnswerKeyV2';
-const FIRST_USE_KEY='ncCchFirstUseAnsweredV2';
-let KEY={};
+const KEY = Object.freeze({
+  1: 'TRUE', 2: 'FALSE', 3: 'FALSE', 4: 'TRUE', 5: 'TRUE',
+  6: 'TRUE', 7: 'FALSE', 8: 'FALSE', 9: 'TRUE', 10: 'FALSE',
+  11: 'TRUE', 12: 'FALSE', 13: 'FALSE', 14: 'FALSE', 15: 'FALSE',
+  16: 'FALSE', 17: 'D', 18: 'A', 19: 'B', 20: 'D'
+});
+let scanInProgress=false;
 const Q=[
 ['A citizen who is found to be an aggressor voluntarily provoking the conflict or who used excessive force can be convicted of voluntary manslaughter even though the use of deadly force complied with the other requirements of self-defense.','14-51.4'],
 ['Deadly force may be used to stop a simple assault.','14-51.3'],
@@ -119,44 +101,138 @@ const EX={
 };
 const choices={17:['A. At a funeral or parade.','B. In any establishment where alcoholic beverages are sold and consumed.','C. Where an admission for entry is charged.','D. On any property posted by the owner prohibiting concealed carry handgun.'],18:['A. Is not visible to a member of the public.','B. Is in a holster on the outside of any clothing.','C. Cannot be transported on a commercial airplane.','D. All of the above.'],19:['A. Either a revolver or a semiautomatic pistol.','B. Having a short stock and is designed to be held and fired by the use of a single hand.','C. Has a rotating cylinder and can be fired single or double action.','D. Can be fired a minimum of 5 times prior to reloading and can be held and fired by the use of a single hand.'],20:['A. Prevent the escape of a criminal.','B. Defend one’s self from violent language or obscene gestures.','C. Prevent the theft of property from an unoccupied building.','D. None of the above.']};
 
+// Teach from short excerpts. A live check verifies the excerpt, never the student's score.
+const sources = {
+  necessity: ['14-51.3', '(a)(1)', 'necessary to prevent imminent death or great bodily harm'],
+  retreat: ['14-51.3', '(a)', 'does not have a duty to retreat'],
+  provocation: ['14-51.4', '(2)', 'Initially provokes the use of force against himself or herself.'],
+  entry: ['14-51.2', '(b)(1)', 'was in the process of unlawfully and forcefully entering'],
+  permit: ['14-415.11', '(a)', 'shall carry the permit together with valid identification'],
+  offices: ['14-415.11', '(c)(6)', 'In a building housing only State or federal offices.'],
+  signs: ['14-415.11', '(c)(8)', 'posting of a conspicuous notice'],
+  detention: ['15A-404', '(a)', 'A private person may detain another person as provided in this section.'],
+  handgun: ['14-415.10', '(2)', 'designed to be held and fired by the use of a single hand'],
+  training: ['14-415.12', '(a)(4)', 'instruction in the laws of this State'],
+  scope: ['14-415.10', '(3)', 'A concealed handgun permit issued'],
+  possession: ['14-415.10', '(1)', 'possession of a concealed handgun'],
+  property: ['14-269.4', '', 'in any building housing any court of the General Court of Justice']
+};
+const sourcesForQuestion = {
+  1:['provocation'], 2:['necessity'], 3:['necessity'], 4:['necessity'],
+  5:['permit'], 6:['retreat'], 7:['necessity'], 8:['necessity'],
+  9:['necessity','provocation'], 10:['scope'], 11:['training'], 12:['property'],
+  13:['offices'], 14:['necessity','provocation'], 15:['detention'], 16:['entry'],
+  17:['signs'], 18:['possession'], 19:['handgun'], 20:['necessity']
+};
+const sourceNotes = {
+  1:'The court also discusses excessive force and voluntary manslaughter in <a target="_blank" rel="noopener noreferrer" href="https://www.nccourts.gov/assets/documents/pdf-volumes/nccoa269.pdf#page=71">State v. Hairston, 269 N.C. App. 52, 61</a>.',
+  6:'The suggestion to retreat when safe is course guidance.',
+  11:'Course definition. The linked statute sets training requirements. It does not define “escalation of force.”',
+  14:'The statute on provocation addresses the conduct of the person using force. These excerpts alone do not resolve the exam’s scenario.',
+  18:'Course wording. The statutory definition below does not give the exam’s visibility test.'
+};
+function statuteUrl(section){
+  return 'https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_'+section.split('-')[0]+'/GS_'+section+'.html';
+}
+function officialSources(question){
+  const links=sourcesForQuestion[question].map(id=>{
+    const [section,part,excerpt]=sources[id];
+    return '<div class="detail"><a target="_blank" rel="noopener noreferrer" href="'+statuteUrl(section)+'">N.C. General Assembly · G.S. '+section+part+'</a><br>“'+excerpt+'”<br><small data-source="'+id+'">Saved excerpt · checking official page…</small></div>';
+  });
+  return '<div class="detail"><b>North Carolina government sources</b></div>'+links.join('')+
+    (sourceNotes[question]?'<p class="small">'+sourceNotes[question]+'</p>':'');
+}
+async function checkOfficialSources(container){
+  const pages=new Map();
+  async function readPage(url){
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),7000);
+    try{
+      const response=await fetch(url,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+      if(!response.ok) return '';
+      const html=await response.text();
+      return html.replace(/<[^>]*>/g,' ').replace(/&nbsp;|&#160;|\s+/gi,' ').replace(/ +/g,' ').toLowerCase();
+    }catch{return ''}finally{clearTimeout(timer)}
+  }
+  await Promise.all(Array.from(container.querySelectorAll('[data-source]'),async badge=>{
+    const [section,,excerpt]=sources[badge.dataset.source];
+    const url=statuteUrl(section);
+    if(!pages.has(url)) pages.set(url,readPage(url));
+    const page=await pages.get(url);
+    badge.textContent=!page?'Saved excerpt · live check unavailable. Open the official link.':
+      page.includes(excerpt.toLowerCase())?'Excerpt confirmed on the official page.':
+      'Saved excerpt · wording could not be confirmed. Review the official page.';
+  }));
+}
+
 function optsFor(i){return i<17?['','TRUE','FALSE']:['','A','B','C','D']}
 function questionHtml(i,selectId){let html='<b>'+i+'. '+Q[i-1][0]+'</b>';if(choices[i])html+='<div class="small">'+choices[i].join('<br>')+'</div>';let opts=optsFor(i);html+='<select id="'+selectId+i+'">'+opts.map(x=>'<option value="'+x+'">'+(x||'Select answer')+'</option>').join('')+'</select>';return html}
-function renderQuestions(){const qs=document.getElementById('qs'),keyQs=document.getElementById('keyQs');for(let i=1;i<=20;i++){let d=document.createElement('div');d.className='q';d.innerHTML=questionHtml(i,'a');qs.appendChild(d);let k=document.createElement('div');k.className='q';k.innerHTML=questionHtml(i,'k');keyQs.appendChild(k)}}
+function renderQuestions(){
+  const questions=document.getElementById('qs');
+  for(let i=1;i<=20;i++){
+    const row=document.createElement('div');
+    row.className='q';
+    row.innerHTML=questionHtml(i,'a');
+    questions.appendChild(row);
+  }
+}
 renderQuestions();
 
-function getStoredKey(){try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return null;const parsed=JSON.parse(raw);for(let i=1;i<=20;i++)if(!parsed[i])return null;return parsed}catch(e){return null}}
-function setStoredKey(key){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(key));localStorage.setItem(FIRST_USE_KEY,'1');return true}catch(e){return false}}
-function hasAnsweredFirstUse(){try{return localStorage.getItem(FIRST_USE_KEY)==='1'}catch(e){return false}}
-function setAnsweredFirstUse(){try{localStorage.setItem(FIRST_USE_KEY,'1')}catch(e){}}
-function loadKeyIntoEditor(){for(let i=1;i<=20;i++){const el=document.getElementById('k'+i);if(el)el.value=KEY[i]||''}}
-function updateKeyUi(){const has=Object.keys(KEY).length===20;document.getElementById('grade').disabled=!has;document.getElementById('gradingKeyStatus').textContent=has?'Exam answer key is saved on this device. You can scan and grade exams.':'No exam answer key is saved yet. Enter and save the correct answers before grading.';document.getElementById('savedKeyText').textContent=has?'The exam answer key is saved on this device. You will not be asked for it again unless you click the button below.':'No exam answer key is saved on this device yet.'}
-function showKeySetup(message,allowCancel){loadKeyIntoEditor();const box=document.getElementById('keySetup');box.style.display='block';document.getElementById('cancelKey').style.display=allowCancel?'block':'none';const msg=document.getElementById('keyMessage');if(message){msg.textContent=message;msg.style.display='block'}else msg.style.display='none';box.scrollIntoView({behavior:'smooth',block:'start'})}
-function hideKeySetup(){document.getElementById('keySetup').style.display='none'}
-function clearReport(){document.getElementById('report').style.display='none';document.getElementById('who').textContent='';document.getElementById('score').textContent='';document.getElementById('summary').textContent='';document.getElementById('results').innerHTML=''}
-
-KEY=getStoredKey()||{};updateKeyUi();
-const modal=document.getElementById('firstUseModal');
-if(Object.keys(KEY).length!==20 && !hasAnsweredFirstUse()) modal.classList.add('show');
-else if(Object.keys(KEY).length!==20) showKeySetup('No saved exam answers were found on this device. Please enter them once and save them.',false);
-
-document.getElementById('firstYes').addEventListener('click',()=>{setAnsweredFirstUse();modal.classList.remove('show');showKeySetup('First-time setup: enter all 20 correct exam answers, then save them.',false)});
-document.getElementById('firstNo').addEventListener('click',()=>{setAnsweredFirstUse();modal.classList.remove('show');KEY=getStoredKey()||{};if(Object.keys(KEY).length!==20)showKeySetup('No saved exam answers were found on this device. Please enter them once so the grader knows the correct answer key.',false);else updateKeyUi()});
-
-document.getElementById('saveKey').addEventListener('click',()=>{let next={};let missing=[];for(let i=1;i<=20;i++){const v=document.getElementById('k'+i).value;if(!v)missing.push(i);else next[i]=v}const msg=document.getElementById('keyMessage');if(missing.length){msg.textContent='Answer key not saved. Select an answer for all 20 questions. Missing: '+missing.join(', ')+'.';msg.style.display='block';msg.className='notice';return}KEY=next;const saved=setStoredKey(KEY);msg.textContent=saved?'Answer key saved successfully on this device.':'The answer key is active for this session, but this browser blocked permanent local storage.';msg.style.display='block';msg.className='notice success';clearReport();updateKeyUi();setTimeout(()=>hideKeySetup(),650)});
-document.getElementById('cancelKey').addEventListener('click',()=>hideKeySetup());
-document.getElementById('reenterKey').addEventListener('click',()=>showKeySetup('Update any exam answers below, then tap Confirm Answers & Save to replace the saved key.',true));
+function clearReport(){document.getElementById('examOutcome').textContent='';document.getElementById('reviewStatus').textContent='';document.getElementById('report').style.display='none';document.getElementById('who').textContent='';document.getElementById('score').textContent='';document.getElementById('summary').textContent='';document.getElementById('results').innerHTML=''}
 
 let files=[];const input=document.getElementById('photos'),thumbs=document.getElementById('thumbs'),scan=document.getElementById('scan'),clearPhotos=document.getElementById('clearPhotos');
 function sync(){document.getElementById('count').textContent=files.length;scan.disabled=!files.length;clearPhotos.disabled=!files.length}
 function drawThumbs(){thumbs.innerHTML='';files.forEach((x,i)=>{let d=document.createElement('div');d.className='thumb';d.innerHTML='<img src="'+x.url+'" alt="Exam photo '+(i+1)+'"><p>Photo '+(i+1)+'</p>';thumbs.appendChild(d)});sync()}
 input.addEventListener('change',()=>{[...input.files].forEach(f=>files.push({file:f,url:URL.createObjectURL(f)}));input.value='';drawThumbs()});
-clearPhotos.addEventListener('click',()=>{files.forEach(x=>URL.revokeObjectURL(x.url));files=[];drawThumbs();document.getElementById('bar').style.width='0%';document.getElementById('status').textContent='All photos removed.'});
+function clearStudentAnswers(){
+  for(let i=1;i<=20;i++) document.getElementById('a'+i).value='';
+  clearReport();
+}
+function clearPages(){
+  files.forEach(page=>URL.revokeObjectURL(page.url));
+  files=[];
+  input.value='';
+  drawThumbs();
+  document.getElementById('bar').style.width='0%';
+  clearStudentAnswers();
+}
+clearPhotos.addEventListener('click',()=>{
+  clearPages();
+  document.getElementById('status').textContent='Photos and student answers cleared.';
+});
+document.getElementById('newStudent').addEventListener('click',()=>{
+  clearPages();
+  document.getElementById('student').value='';
+  document.getElementById('status').textContent='Ready for the next student.';
+});
+function invalidateGrade(){
+  const hadReport=document.getElementById('report').style.display==='block';
+  if(hadReport){
+    clearReport();
+    document.getElementById('reviewStatus').textContent='Exam changed. Tap Grade Exam for an updated result.';
+  }
+}
+document.getElementById('qs').addEventListener('change',invalidateGrade);
+document.getElementById('student').addEventListener('input',invalidateGrade);
+function setScanInProgress(active){
+  scanInProgress=active;
+  input.disabled=active;
+  document.getElementById('newStudent').disabled=active;
+  document.getElementById('qs').disabled=active;
+  document.getElementById('clearAnswers').disabled=active;
+  scan.disabled=active || !files.length;
+  clearPhotos.disabled=active || !files.length;
+  document.getElementById('grade').disabled=active;
+}
 function norm(v){v=(v||'').toUpperCase();if(v==='T'||v==='TRUE')return'TRUE';if(v==='F'||v==='FALSE')return'FALSE';if(['A','B','C','D'].includes(v))return v;return''}
 function detect(t){let out={};(t||'').split(/\n+/).forEach(line=>{let m=line.match(/^\s*(\d{1,2})\s*[\.\)\:\-]?\s*(TRUE|FALSE|T|F|A|B|C|D)\b/i);if(m&&+m[1]>=1&&+m[1]<=20)out[+m[1]]=norm(m[2])});return out}
-scan.addEventListener('click',async()=>{if(!files.length)return;scan.disabled=true;clearPhotos.disabled=true;let bar=document.getElementById('bar'),status=document.getElementById('status'),merged={},done=0,failed=[];bar.style.width='2%';try{status.textContent='Starting OCR engine…';const worker=await Tesseract.createWorker('eng',1,{logger:m=>{if(m.status==='recognizing text')status.textContent='Scanning… '+Math.round((m.progress||0)*100)+'%'}});for(let i=0;i<files.length;i++){status.textContent='Scanning photo '+(i+1)+' of '+files.length+'…';try{let r=await worker.recognize(files[i].file);Object.assign(merged,detect(r.data.text));done++}catch(e){failed.push(i+1)}bar.style.width=Math.round(((i+1)/files.length)*100)+'%'}await worker.terminate()}catch(e){status.textContent='Scan could not start: '+(e.message||e)+'. Reload this page with Internet access and try again.';scan.disabled=false;clearPhotos.disabled=false;return}let n=0;Object.entries(merged).forEach(([q,v])=>{let el=document.getElementById('a'+q);if(el){el.value=v;n++}});status.textContent='Finished scanning '+done+' of '+files.length+' photos. Detected '+n+' of 20 answers.'+(failed.length?' Could not read photo(s): '+failed.join(', ')+'.':'')+' Review answers before grading.';scan.disabled=false;clearPhotos.disabled=false});
+scan.addEventListener('click',async()=>{if(scanInProgress || !files.length)return;clearStudentAnswers();setScanInProgress(true);let bar=document.getElementById('bar'),status=document.getElementById('status'),merged={},done=0,failed=[];bar.style.width='2%';try{status.textContent='Starting OCR engine…';const worker=await Tesseract.createWorker('eng',1,{logger:m=>{if(m.status==='recognizing text')status.textContent='Scanning… '+Math.round((m.progress||0)*100)+'%'}});for(let i=0;i<files.length;i++){status.textContent='Scanning photo '+(i+1)+' of '+files.length+'…';try{let r=await worker.recognize(files[i].file);Object.assign(merged,detect(r.data.text));done++}catch(e){failed.push(i+1)}bar.style.width=Math.round(((i+1)/files.length)*100)+'%'}await worker.terminate()}catch(e){status.textContent='Scan could not start: '+(e.message||e)+'. Reload this page with Internet access and try again.';setScanInProgress(false);return}let n=0;Object.entries(merged).forEach(([q,v])=>{let el=document.getElementById('a'+q);if(el){el.value=v;n++}});status.textContent='Finished scanning '+done+' of '+files.length+' photos. Detected '+n+' of 20 answers.'+(failed.length?' Could not read photo(s): '+failed.join(', ')+'.':'')+' Review answers before grading.';setScanInProgress(false)});
 
-document.getElementById('grade').addEventListener('click',()=>{if(Object.keys(KEY).length!==20){showKeySetup('Enter and save the correct exam answers before grading.',false);return}let missing=[];for(let i=1;i<=20;i++){if(!document.getElementById('a'+i).value)missing.push(i)}if(missing.length){document.getElementById('report').style.display='block';document.getElementById('who').textContent=document.getElementById('student').value||'Student';document.getElementById('score').textContent='Not Graded';document.getElementById('summary').textContent='All 20 student answers are required before grading.';document.getElementById('results').innerHTML='<div class="notice"><b>Exam not graded.</b><br>Missing student answers: '+missing.join(', ')+'. Enter an answer for every question, then tap Grade Exam again.</div>';document.getElementById('report').scrollIntoView({behavior:'smooth'});return}let correct=0,answered=0,res='';for(let i=1;i<=20;i++){let got=document.getElementById('a'+i).value;if(got)answered++;if(got===KEY[i]){correct++;continue}let warn=i===12,st=Q[i-1][1],url='';if(st.includes('14-51.2'))url='https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_14/GS_14-51.2.html';else if(st.includes('14-51.3'))url='https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_14/GS_14-51.3.html';else if(st.includes('14-51.4'))url='https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_14/GS_14-51.4.html';else if(st.includes('14-415.10'))url='https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_14/GS_14-415.10.html';else if(st.includes('14-415.11'))url='https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_14/GS_14-415.11.html';else if(st.includes('15A-404'))url='https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_15A/GS_15A-404.html';res+='<div class="card '+(warn?'warn':'bad')+'"><span class="tag">'+(warn?'REVIEW CURRENT LAW':'INCORRECT')+'</span><div class="detail"><b>Question '+i+'</b><br>Student answer: <b>'+got+'</b><br>Correct answer: <b>'+KEY[i]+'</b></div><div class="detail"><b>Explanation:</b> '+EX[i][0]+'</div><div class="detail"><b>Example:</b> '+EX[i][1]+'</div><div class="detail"><b>Authority:</b> '+(url?'<a href="'+url+'" target="_blank" rel="noopener">N.C.G.S. § '+st+'</a>':'N.C.G.S./course reference: '+st)+'</div></div>'}document.getElementById('report').style.display='block';document.getElementById('who').textContent=document.getElementById('student').value||'Student';document.getElementById('score').textContent=correct+'/20';document.getElementById('summary').textContent=Math.round(correct/20*100)+'% • 20 answered • '+(20-correct)+' incorrect';document.getElementById('results').innerHTML=res||'<p>All 20 answers match the saved exam key.</p><p class="small">Question 12 should still be independently reviewed against current North Carolina law.</p>';document.getElementById('report').scrollIntoView({behavior:'smooth'})});
-document.getElementById('clearAnswers').addEventListener('click',()=>{for(let i=1;i<=20;i++)document.getElementById('a'+i).value='';clearReport()});
+document.getElementById('grade').addEventListener('click',()=>{document.getElementById('reviewStatus').textContent='';let missing=[];for(let i=1;i<=20;i++){if(!document.getElementById('a'+i).value)missing.push(i)}if(missing.length){document.getElementById('examOutcome').textContent='';document.getElementById('report').style.display='block';document.getElementById('who').textContent=document.getElementById('student').value||'Student';document.getElementById('score').textContent='Not Graded';document.getElementById('summary').textContent='All 20 student answers are required before grading.';document.getElementById('results').innerHTML='<div class="notice"><b>Exam not graded.</b><br>Missing student answers: '+missing.join(', ')+'. Enter an answer for every question, then tap Grade Exam again.</div>';document.getElementById('report').scrollIntoView({behavior:'smooth'});return}let correct=0,answered=0,res='';for(let i=1;i<=20;i++){let got=document.getElementById('a'+i).value;if(got)answered++;if(got===KEY[i]){correct++;continue}const answer=choices[i]?choices[i].find(choice=>choice.startsWith(KEY[i]+'.')):KEY[i];
+res+='<div class="card bad"><span class="tag">INCORRECT</span><div class="detail"><b>Question '+i+'</b><br>'+Q[i-1][0]+'<br>Student answer: <b>'+got+'</b><br>Correct course answer: <b>'+answer+'</b></div><div class="detail"><b>Explanation:</b> '+EX[i][0]+'</div><div class="detail"><b>Example:</b> '+EX[i][1]+'</div>'+officialSources(i)+'</div>';}document.getElementById('report').style.display='block';document.getElementById('who').textContent=document.getElementById('student').value||'Student';const percentage=correct/20*100;
+document.getElementById('examOutcome').textContent=percentage>=70?'PASS':'fail';
+document.getElementById('score').textContent=correct+'/20';document.getElementById('summary').textContent=Math.round(percentage)+'% • 20 answered • '+(20-correct)+' incorrect';document.getElementById('results').innerHTML=res||'<p>All 20 answers match the saved exam key.</p><p class="small">Question 12 should still be independently reviewed against current North Carolina law.</p>';if(res) checkOfficialSources(document.getElementById('results'));document.getElementById('report').scrollIntoView({behavior:'smooth'})});
+document.getElementById('clearAnswers').addEventListener('click',clearStudentAnswers);
 setTimeout(()=>{document.getElementById('ocr').textContent=(typeof Tesseract!=='undefined'&&Tesseract.createWorker)?'OCR engine ready.':'OCR engine failed to load. Reload with Internet access.'},800);sync();
 </script>
 </body>
